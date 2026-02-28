@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  rpa-ph:
+    build: .
+    environment:
+      - RPA_PH_BASE_URL=https://www.producthunt.com
+      - RPA_PH_HEADLESS=true
+      - RPA_PH_NAV_TIMEOUT_MS=30000
+      - RPA_PH_STORAGE_STATE_PATH=state/producthunt.json
+      - RPA_PH_OUTPUT_DIR=data/raw
+    volumes:
+      - ./data:/app/data
+      - ./state:/app/state

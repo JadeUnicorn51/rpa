@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rpa-producthunt"
+version = "0.1.0"
+description = "Production-ready, compliant Product Hunt automation framework."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "RPA Team" }
+]
+dependencies = [
+  "playwright>=1.51.0",
+  "pydantic>=2.8.0",
+  "pydantic-settings>=2.3.0",
+  "typer>=0.12.0",
+  "apscheduler>=3.10.4",
+  "httpx>=0.27.0",
+  "tenacity>=8.2.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.23.0",
+  "ruff>=0.6.0",
+  "mypy>=1.11.0",
+]
+
+[project.scripts]
+rpa-ph = "rpa_ph.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+disallow_untyped_defs = true
+strict_optional = true
+mypy_path = "src"
